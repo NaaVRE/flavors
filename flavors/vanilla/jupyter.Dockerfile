@@ -8,6 +8,7 @@ RUN mamba install --yes "nb_conda_kernels>=2.5.0" && \
     mamba clean --all --yes
 
 USER root
+RUN python -m pip install jupyter-ai
 RUN curl -fsSL https://gh.io/copilot-install | PREFIX=/usr/local bash \
     && /usr/local/bin/copilot --version
 RUN chown -R jovyan:users /home/jovyan/.copilot \
