@@ -7,6 +7,13 @@ RUN pip install -r requirements.txt
 RUN mamba install --yes "nb_conda_kernels>=2.5.0" && \
     mamba clean --all --yes
 
+USER root
+RUN apt-get update && \
+    apt-get install --yes --no-install-recommends nodejs npm && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+USER ${NB_USER}
+
 # Add a directory to PATH since the user has no write access to the existing path directories.
 ENV PATH="/home/jovyan/.local/bin:${PATH}"
 
