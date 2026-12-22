@@ -7,16 +7,8 @@ RUN pip install -r requirements.txt
 RUN mamba install --yes "nb_conda_kernels>=2.5.0" && \
     mamba clean --all --yes
 
-USER root
-RUN python -m pip install jupyter-ai
-RUN curl -fsSL https://gh.io/copilot-install | PREFIX=/usr/local bash \
-    && /usr/local/bin/copilot --version
-RUN chown -R jovyan:users /home/jovyan/.copilot \
-    && chmod 700 /home/jovyan/.copilot \
-    && if [ -f /home/jovyan/.copilot/providers.json ]; then \
-         chmod 600 /home/jovyan/.copilot/providers.json; \
-       fi
-USER ${NB_USER}
+# Add a directory to PATH since the user has no write access to the existing path directories.
+ENV PATH="/home/jovyan/.local/bin:${PATH}"
 
 # Disable "Would you like to get notified about official Jupyter news?"
 # https://jupyterlab.readthedocs.io/en/stable/user/announcements.html
